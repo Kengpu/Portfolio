@@ -1,8 +1,8 @@
 import email from "../assets/email.svg";
 import phone from "../assets/phone.svg";
 import location from "../assets/location.svg"; 
-import facebook from "../assets/Facebook.svg";
-import linkedin from "../assets/Linkedin.svg";
+import facebook from "../assets/facebook.svg";
+import linkedin from "../assets/LinkedIn.svg";
 import telegram from "../assets/Telegram.svg";
 import github from "../assets/Github.svg";
 
