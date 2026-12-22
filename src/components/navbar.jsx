@@ -1,101 +1,62 @@
-import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, NavLink } from "react-router-dom";
+
+const LINKS = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/projects", label: "Projects" },
+  { to: "/contact", label: "Contact" },
+];
+
+const linkClass = ({ isActive }) =>
+  `py-2 underline-offset-8 decoration-2 hover:underline ${isActive ? "font-bold underline" : ""}`;
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
-  const navClass = ({ isActive }) =>
-    `relative pb-1 transition-all duration-300 ${
-      isActive
-        ? "text-blue-500 after:w-full"
-        : "text-gray-300 after:w-0 hover:text-blue-400 hover:after:w-full"
-    } after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:bg-blue-500 after:transition-all after:duration-300`;
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e) => e.key === "Escape" && setIsOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen]);
 
   return (
-    <nav className="fixed top-0 w-full flex justify-between items-center px-6 py-4 sm:py-6 bg-black/10 backdrop-blur-md z-50">
-      {/* Logo */}
-      <div className="text-xl sm:text-2xl font-bold text-blue-500">
-        Keng Puthearith
-      </div>
+    <nav aria-label="Main" className={`fixed inset-x-0 top-0 z-50 ${isOpen ? "bg-black" : "bg-black/90"}`}>
+      <div className="wrap flex h-16 items-center justify-between">
+        <Link to="/" onClick={() => setIsOpen(false)} className="text-lg font-bold">
+          Keng Puthearith
+        </Link>
 
-      {/* Desktop Links */}
-      <div className="hidden md:flex gap-6">
-        <NavLink to="/" className={navClass}>
-          Home
-        </NavLink>
-        <NavLink to="/projects" className={navClass}>
-          Projects
-        </NavLink>
-        <NavLink to="/about" className={navClass}>
-          About
-        </NavLink>
-        <NavLink to="/contact" className={navClass}>
-          Contact
-        </NavLink>
-      </div>
+        <div className="hidden gap-8 md:flex">
+          {LINKS.map((link) => (
+            <NavLink key={link.to} to={link.to} className={linkClass}>
+              {link.label}
+            </NavLink>
+          ))}
+        </div>
 
-      {/* Mobile Hamburger */}
-      <div className="md:hidden flex items-center">
         <button
+          type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="focus:outline-none text-gray-200"
+          aria-expanded={isOpen}
+          aria-controls="mobile-menu"
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          className="-mr-3 p-3 md:hidden"
         >
-          <svg
-            className="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            {isOpen ? (
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
-              />
-            ) : (
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            )}
+          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path d={isOpen ? "M5 5l14 14M19 5L5 19" : "M3 6h18M3 12h18M3 18h18"} />
           </svg>
         </button>
       </div>
 
-      {/* Mobile Menu */}
       {isOpen && (
-        <div className="absolute top-full right-0 w-48 bg-black/90 backdrop-blur-md rounded-b-xl shadow-lg flex flex-col py-4 px-4 md:hidden">
-          <NavLink
-            to="/"
-            className={`${navClass} py-2`}
-            onClick={() => setIsOpen(false)}
-          >
-            Home
-          </NavLink>
-          <NavLink
-            to="/projects"
-            className={`${navClass} py-2`}
-            onClick={() => setIsOpen(false)}
-          >
-            Projects
-          </NavLink>
-          <NavLink
-            to="/about"
-            className={`${navClass} py-2`}
-            onClick={() => setIsOpen(false)}
-          >
-            About
-          </NavLink>
-          <NavLink
-            to="/contact"
-            className={`${navClass} py-2`}
-            onClick={() => setIsOpen(false)}
-          >
-            Contact
-          </NavLink>
+        <div id="mobile-menu" className="wrap flex flex-col border-b border-edge pb-6 text-xl md:hidden">
+          {LINKS.map((link) => (
+            <NavLink key={link.to} to={link.to} onClick={() => setIsOpen(false)} className={linkClass}>
+              {link.label}
+            </NavLink>
+          ))}
         </div>
       )}
     </nav>

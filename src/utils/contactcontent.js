@@ -3,7 +3,7 @@ import phone from "../assets/phone.svg";
 import location from "../assets/location.svg"; 
 import facebook from "../assets/facebook.svg";
 import linkedin from "../assets/LinkedIn.svg";
-import telegram from "../assets/Telegram.svg";
+import telegram from "../assets/telegram-plane.svg";
 import github from "../assets/Github.svg";
 
 export const CONTACT_INFO = [

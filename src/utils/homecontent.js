@@ -51,46 +51,57 @@ export const WhatIDoBest = [
 export const TechnologiesTools = [
   {
     id: 1,
-    name : "Javascript",
+    name : "JavaScript",
+    logos: ["javascript"],
   },
   {
     id: 2,
     name: "React",
+    logos: ["react"],
   },
   {
     id: 3,
     name: "Node.js",
+    logos: ["node"],
   },
   {
     id: 4,
     name: "Python",
+    logos: ["python"],
   },
   {
     id: 5,
     name: "HTML/CSS",
+    logos: ["html", "css"],
   },
   {
     id: 6,
     name: "Git",
+    logos: ["git"],
   },
   {
     id: 7,
     name: "Tailwind CSS",
+    logos: ["tailwind"],
   },
   {
     id: 8,
     name: "MySQL",
+    logos: ["mysql"],
   },
   {
     id: 9,
     name: "Express",
+    logos: ["express"],
   },
   {
     id: 10,
     name: "Figma",
+    logos: ["figma"],
   },
   {
     id: 11,
     name: "Firebase",
+    logos: ["firebase"],
   },
 ];

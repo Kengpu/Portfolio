@@ -10,7 +10,8 @@ export const CATEGORY_TABS = Object.values(CAT);
 export const PROJECTS_DATA = [
   {
     id: 1,
-    title: "To-DO-List App",
+    accent: "#7cc4e8",
+    title: "To-Do List App",
     desc: "Front-end UI",
     tags: ["React", "CSS"],
     category: CAT.WEB,
@@ -19,6 +20,7 @@ export const PROJECTS_DATA = [
   },
   {
     id: 2,
+    accent: "#ff5fae",
     title: "Music Web",
     desc: "Build Front-end and Back-end with real time music playing",
     tags: ["React", "TailwindCSS", "Nodejs" , "MySQL", "FireBase"],
@@ -28,6 +30,7 @@ export const PROJECTS_DATA = [
   },
   {
     id: 3,
+    accent: "#7ba2ff",
     title: "Study Flow",
     desc: "Build a Flutter app for study and learn by playing",
     tags: ["Flutter"],
@@ -37,11 +40,13 @@ export const PROJECTS_DATA = [
   },
   {
     id: 4,
-    title: "Traffic-Sign-Detection-and-Classification",
+    accent: "#ffcf1f",
+    title: "Traffic Sign Detection and Classification",
     desc: "Built a web app to detect and classify traffic signs in Cambodia for improved road safety.",
     tags: ["React" , "TailwindCSS" , "Flask" , "ML"],
     category: CAT.WEB,
     image: "https://res.cloudinary.com/db1go1uyh/image/upload/v1774203697/logo_x89abt.png",
+    imageFit: "contain", // wide logo, so show all of it
     github: "https://github.com/RiRith69/Traffic-Sign-Detection-and-Classification.git"
   },
   
